@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para mi niña 💙</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:radial-gradient(circle at bottom,#0b1d3a,#020111 70%);
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial,sans-serif;
+}
+
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:0;
+}
+
+.carta{
+  background:rgba(255,255,255,0.9);
+  padding:30px;
+  border-radius:20px;
+  max-width:750px;
+  max-height:80vh;
+  overflow-y:auto;
+  color:#b3005e;
+  font-size:20px;
+  line-height:1.6;
+  white-space:pre-line;
+  text-align:center;
+  z-index:2;
+  position:relative;
+}
+
+.heart{
+  position:fixed;
+  font-size:22px;
+  animation:subir 4s linear forwards;
+  pointer-events:none;
+  z-index:1;
+}
+
+@keyframes subir{
+  0%{opacity:1;transform:translateY(0)}
+  100%{opacity:0;transform:translateY(-220px)}
+}
+
+#teamo{
+  display:none;
+  font-size:90px;
+  color:#ff2f92;
+  margin-top:30px;
+  animation:latir 1.2s infinite;
+  cursor:pointer;
+  text-shadow:0 0 20px rgba(255,47,146,.8);
+}
+
+@keyframes latir{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+  100%{transform:scale(1)}
+}
+
+#secreto{
+  display:none;
+  margin-top:20px;
+  font-size:18px;
+  color:#7a0040;
+}
+
+.firma{
+  margin-top:40px;
+  font-size:18px;
+  color:#6b0035;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="cielo"></canvas>
+
+<div class="carta">
+  <div id="texto"></div>
+  <div class="firma" id="firma"></div>
+  <div id="teamo">TE AMO 💙</div>
+  <div id="secreto">
+    Si llegaste hasta acá es porque también me quieres 💞  
+    mándame este emoji 💝 si llegaste
+  </div>
+</div>
+
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<script>
+// ===== FIRMA Y FECHA =====
+const fecha = new Date().toLocaleDateString("es-CL",{
+  day:"numeric",month:"long",year:"numeric"
+});
+document.getElementById("firma").textContent =
+`Con amor,
+Jeremías
+${fecha}`;
+
+// ===== TEXTO =====
+const mensaje = `Te quiero muchísimo y no solo por tu apariencia,
+
+te quiero por como eres conmigo,
+por como me tratas,
+
+aunque sea enojonsita,
+pero siempre te voy a querer y amar.
+
+No cambies nada de ti,
+siempre voy a estar para ti en los malos y en los buenos ratos,
+no quiero que llores sola,
+por eso mis brazos y mis hombros
+siempre van a estar para ti.
+
+Me encariñé tanto que no me arrepiento
+de haberle preguntado por ti a mi prima
+y haberte escrito ese hola.
+
+Eres tan preciosa que a veces no asimilo
+la mujer que tengo.
+
+Quiero que sepas que cuando me mande alguna caga
+dímelo, no te lo guardes,
+así yo puedo cambiar eso
+y ser perfecto para usted también.
+
+A veces pensarás que no te quiero
+por no responderte,
+pero quiero decirte que no debes pensar eso,
+yo siempre intentaré hablarte
+hasta cuando no se pueda.
+
+Y tal cual como te lo he dicho antes,
+te amo, pero esa palabra se queda corta
+para lo mucho que siento por ti.
+
+Ojalá me dures toda la vida
+y seguir conociéndonos.
+
+Te amo mi niña preciosa 🥹💙`;
+
+let i=0;
+const textoDiv=document.getElementById("texto");
+const teAmo=document.getElementById("teamo");
+
+function crearCorazon(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.textContent=Math.random()>0.5?"💞":"💓";
+  h.style.left=Math.random()*innerWidth+"px";
+  h.style.bottom="0";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),4000);
+}
+
+function escribir(){
+  if(i<mensaje.length){
+    textoDiv.textContent+=mensaje.charAt(i++);
+    if(i%5===0)crearCorazon();
+    setTimeout(escribir,40);
+  }else{
+    teAmo.style.display="block";
+    formarCorazon();
+  }
+}
+escribir();
+
+// ===== TEXTO SECRETO =====
+teAmo.onclick=()=>{
+  document.getElementById("secreto").style.display="block";
+};
+
+// ===== CORAZÓN DE ESTRELLAS =====
+const canvas=document.getElementById("cielo");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let estrellas=[];
+for(let a=0;a<Math.PI*2;a+=0.2){
+  estrellas.push({
+    x:canvas.width/2 + 120*(Math.sin(a)*Math.sin(a)*Math.sin(a)),
+    y:canvas.height/2 - (
+      80*Math.cos(a)
+      -30*Math.cos(2*a)
+      -10*Math.cos(3*a)
+    )
+  });
+}
+
+function formarCorazon(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  estrellas.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,2,0,Math.PI*2);
+    ctx.fillStyle="white";
+    ctx.fill();
+  });
+}
+</script>
+
+</body>
+</html>
